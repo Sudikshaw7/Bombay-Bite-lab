@@ -1,15 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ember & Oak Restaurant</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malgudi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#flip-menu" class="nav-link">Menu</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#" class="nav-logo"><img src="/malgudi-profile.png" alt="Malgudi" /></a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer">
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#menu" class="drawer-link">Menu</a>
+      <a href="#flip-menu" class="drawer-link">Flip Menu</a>
+      <a href="#gallery" class="drawer-link">Gallery</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+      <a href="https://jf-vegan-cafe.square.site/" target="_blank" class="drawer-link">Order Now</a>
+      <div class="drawer-address">Malgudi Goan, Maharashtra</div>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="parallax-scene" id="parallaxScene">
+      <div class="plx-layer" id="layer1">
+        <img src="/gsap-images/1-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer2">
+        <img src="/gsap-images/2-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer3">
+        <img src="/gsap-images/3-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer4">
+        <img src="/gsap-images/4-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer5">
+        <img src="/gsap-images/5-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer6">
+        <img src="/gsap-images/6-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer hero-overlay"></div>
+      <div class="plx-layer" id="layerHeading">
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">Taste something different</h1>
+          <div class="hero-cta" id="heroCta">
+            <a href="#menu" class="circle-btn">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="39" stroke="currentColor" stroke-width="1" />
+                <path d="M40 20v20M30 30l10 10 10-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <span>see menu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About strip -->
+  <section class="about-strip" id="about">
+    <p class="reveal-up">Restaurant in Maharashtra. elevate your palate, uplift the earth.</p>
+  </section>
+
+  <!-- Parallax Image Divider 1: Fresh ingredients -->
+  <section class="parallax-divider parallax-1">
+    <div class="parallax-bg" id="parallaxBg1"></div>
+  </section>
+
+  <!-- Featured Dishes -->
+  <section class="dishes" id="menu">
+    <h2 class="section-title reveal-up">featured dishes</h2>
+    <div class="dishes-grid" id="dishesGrid"></div>
+  </section>
+
+  <!-- Eat & Sip -->
+  <section class="eat-sip">
+    <a href="#menu" class="eat-card reveal-up">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Eat" loading="lazy" />
+      <div class="card-overlay">
+        <h2>eat</h2><span>see menu</span>
+      </div>
+    </a>
+    <a href="#menu" class="sip-card reveal-up" data-delay="0.15">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80" alt="Sip" loading="lazy" />
+      <div class="card-overlay">
+        <h2>sip</h2><span>see menu</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- 3D Folding Menu -->
+  <section class="rm-section" id="flip-menu">
+    <h2 class="section-title" style="text-align:center;margin-bottom:2rem;">Our Menu</h2>
+    <div id="rm-container" class="rm-container">
+
+      <div class="rm-wrapper">
+
+        <div class="rm-cover">
+          <div class="rm-front">
+            <div class="rm-content">
+              <div class="rm-logo"></div>
+              <h2>Malgudi</h2>
+              <h3>Fine Indian Dining &amp; Takeaway</h3>
+              <a href="#" class="rm-button-open" id="rmButtonOpen">View the Menu</a>
+              <div class="rm-info">
+                <p>
+                  <strong>Malgudi Restaurant</strong><br>
+                  12 Malgudi<br>
+                  Maharashtra, IN 461001<br>
+                  <strong>Phone</strong> +91 98765 43210
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rm-back">
+            <div class="rm-content">
+              <h4>Appetizers</h4>
+              <dl>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80">Samosas</a>
+                </dt>
+                <dd>Golden fried pastry filled with spiced potatoes and peas</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=200&q=80">Chole
+                    Bhature</a></dt>
+                <dd>Spiced chickpea curry with fluffy fried bread</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80">Paneer
+                    Tikka</a></dt>
+                <dd>Char-grilled cottage cheese with bell peppers and spices</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Pav Bhaji</a>
+                </dt>
+                <dd>Buttered bun with spiced mashed vegetable curry</dd>
+              </dl>
+
+              <h4>Salads &amp; Sides</h4>
+              <dl>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=80">Kachumber
+                    Salad</a></dt>
+                <dd>Fresh cucumber, tomato and onion salad with lemon</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80">Garlic Naan</a>
+                </dt>
+                <dd>Soft oven-baked bread brushed with garlic butter</dd>
+              </dl>
+            </div>
+            <div class="rm-overlay"></div>
+          </div>
+        </div>
+
+        <div class="rm-middle">
+          <div class="rm-inner">
+            <div class="rm-content">
+              <h4>Main Courses</h4>
+              <dl>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1603894584373-5ac82b2ae7f9?w=200&q=80">Butter
+                    Chicken</a></dt>
+                <dd>Tender chicken in rich tomato-cream gravy with butter</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80">Hyderabadi
+                    Biryani</a></dt>
+                <dd>Fragrant basmati rice layered with spiced chicken and saffron</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1630383249896-424e482df921?w=200&q=80">Masala Dosa</a>
+                </dt>
+                <dd>Crispy rice crepe filled with spiced potato filling</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=200&q=80">Rogan Josh</a>
+                </dt>
+                <dd>Aromatic Kashmiri lamb curry with rich spices</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80">Dal Makhani</a>
+                </dt>
+                <dd>Slow-cooked black lentils in creamy tomato gravy</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80">Mutton Rogan
+                    Naan</a></dt>
+                <dd>Spiced mutton curry served with baked naan bread</dd>
+              </dl>
+            </div>
+            <div class="rm-overlay"></div>
+          </div>
+        </div>
+
+        <div class="rm-right">
+          <div class="rm-front"></div>
+          <div class="rm-back">
+            <span class="rm-close" id="rmClose">Close</span>
+            <div class="rm-content">
+              <h4>Desserts</h4>
+              <dl>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1621266872008-88a3a3eac8cc?w=200&q=80">Gulab Jamun</a>
+                </dt>
+                <dd>Deep-fried milk dumplings soaked in rose syrup</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&q=80">Mango Kulfi</a>
+                </dt>
+                <dd>Rich Indian mango ice cream with cardamom</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1589119908995-c6837fa1484f?w=200&q=80">Jalebi</a></dt>
+                <dd>Crispy deep-fried spirals soaked in saffron syrup</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Kheer</a></dt>
+                <dd>Traditional rice pudding with nuts and cardamom</dd>
+              </dl>
+              <div class="rm-order">
+                <p><strong>Would you like us to cater your event?</strong> Call us &amp; we'll help you organize:
+                  <strong>+91 98765 43210</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section class="reservation" id="reservation">
+    <div class="reservation-inner">
+      <div class="reservation-text reveal-up">
+        <h2 class="section-title">reserve a table</h2>
+        <p>book your experience at bombay bite lab. we can't wait to serve you.</p>
+      </div>
+      <form class="reservation-form reveal-up" id="reservationForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resName">Name</label>
+            <input type="text" id="resName" name="name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="resEmail">Email</label>
+            <input type="email" id="resEmail" name="email" required placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resPhone">Phone</label>
+            <input type="tel" id="resPhone" name="phone" required placeholder="(123) 456-7890" />
+          </div>
+          <div class="form-group">
+            <label for="resGuests">Guests</label>
+            <select id="resGuests" name="guests" required>
+              <option value="">Select</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="7">7 Guests</option>
+              <option value="8">8+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resDate">Date</label>
+            <input type="date" id="resDate" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="resTime">Time</label>
+            <select id="resTime" name="time" required>
+              <option value="">Select</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="17:30">5:30 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+              <option value="21:30">9:30 PM</option>
+              <option value="22:00">10:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="resNotes">Special requests</label>
+          <textarea id="resNotes" name="notes" rows="3"
+            placeholder="allergies, celebrations, seating preferences…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">confirm reservation</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bg" id="ctaBg">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80" alt="" loading="lazy" />
+    </div>
+    <div class="cta-content">
+      <h2 class="reveal-up">deliciously bold<br />in every bite</h2>
+      <div class="reveal-up" data-delay="0.2">
+        <a href="#menu" class="btn-green">see menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Section -->
+  <section class="insta-section">
+    <div class="insta-carousel" id="instaCarousel"></div>
+    <a href="https://www.instagram.com/jfvegancafe" target="_blank" rel="noopener noreferrer" class="insta-link">Load
+      more</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>Malgudi</h3>
+        <p>elevate your palate,<br />uplift the earth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Mon-Thu: 6pm – 11pm</p>
+        <p>Fri–Sat: 6pm – 12am</p>
+        <p>Sunday: 5pm – 10pm</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>12 Malgudi<br />Maharashtra, IN 461001</p>
+        <p>+91 98765 43210</p>
+        <p>contact@malgudi.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Malgudi. All rights reserved.</p>
+      <p>&copy; Designed and Developed by Sudiksha W.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/src/menu.js"></script>
+</body>
+
 </html>
