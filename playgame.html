@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seagull - Pizza Builder Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vast+Shadow&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      text-overflow: ellipsis;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2pt #f56565, inset 5px 5px 3px #d2d5d6, inset -5px -5px 3px white;
+      outline: 0;
+    }
+
+    html, body {
+      box-sizing: border-box;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
+      margin: 0;
+    }
+
+    body {
+      color: #4a5667;
+    }
+
+    ::-webkit-scrollbar {
+      width: 0.3rem;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f7fafc;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #f56565;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: white;
+    }
+
+    .neu-flat-light {
+      background: #f7fafc;
+      box-shadow: 5px 5px 10px #d2d5d6;
+    }
+
+    .neu-pressed-light {
+      background: #f7fafc;
+      box-shadow: inset 5px 5px 3px #d2d5d6, inset -5px -5px 3px #ffffff;
+    }
+
+    .neu-flat-red {
+      background: #f56565;
+      box-shadow: 5px 5px 10px #8d8f90;
+    }
+
+    .app {
+      height: 100vh;
+      width: 100vw;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .divider::before {
+      background: #f56565;
+      content: "";
+      flex: 1;
+      height: 0.1rem;
+      margin: 0 2rem;
+      width: 100%;
+    }
+
+    .divider::after {
+      background: #f56565;
+      content: "";
+      flex: 1;
+      height: 0.1rem;
+      margin: 0 2rem;
+      width: 100%;
+    }
+
+    .order__btn {
+      font-family: "Vast Shadow", cursive;
+      outline-color: #f56565;
+      border: 0;
+      border-radius: 0.375rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    .order__btn:active {
+      box-shadow: inset 5px 5px 10px #d05656, inset -5px -5px 10px #ff7474;
+    }
+
+    .order__btn:focus {
+      outline-color: #f56565;
+    }
+
+    .form-container {
+      background: #edf2f6;
+      overflow-y: scroll;
+    }
+
+    .buyer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 2rem;
+      padding: 2.5rem 1.25rem;
+      grid-column: 2/3;
+      width: 100%;
+    }
+
+    .buyer__field {
+      background: #edf2f6;
+      border: 0.1rem solid #e2e8ef;
+      display: flex;
+      flex-direction: column;
+      height: 8rem;
+      justify-content: space-around;
+      padding: 1.25rem;
+      position: relative;
+      border-radius: 0.5rem;
+      color: #4a5667;
+      width: 100%;
+    }
+
+    .buyer__label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .buyer__icon-wrap {
+      height: 1.5rem;
+      width: 1.5rem;
+      display: inline-block;
+    }
+
+    .buyer__icon {
+      color: #f56565;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .buyer__input {
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      width: 100%;
+      border: 0;
+      color: #4a5667;
+      background: #edf2f6;
+    }
+
+    .buyer__error {
+      color: #f56565;
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-left: 1.25rem;
+      margin-top: 0.25rem;
+    }
+
+    .choose-size {
+      width: 100%;
+      padding: 0 2.5rem;
+    }
+
+    .choose-size__dishes {
+      width: 100%;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      max-width: 40rem;
+      overflow: hidden;
+      padding: 0 2.5rem;
+      margin: 0 auto;
+    }
+
+    .choose-size__size-dish {
+      align-items: center;
+      border: 0.2rem solid #4a5667;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .choose-size__size-dish--small {
+      min-height: 3rem;
+      min-width: 3rem;
+    }
+
+    .choose-size__size-dish--medium {
+      min-height: 4rem;
+      min-width: 4em;
+    }
+
+    .choose-size__size-dish--large {
+      min-height: 5rem;
+      min-width: 5rem;
+    }
+
+    .choose-size__size-dish.active {
+      background: #f56565;
+      border: 0.2rem solid #d04040;
+      color: white;
+    }
+
+    .toppings {
+      width: 100%;
+    }
+
+    .toppings__title {
+      padding: 0 2.5rem;
+    }
+
+    .toppings__list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(3rem, 1fr));
+      grid-gap: 1rem;
+      padding: 1.25rem 2.5rem;
+    }
+
+    .toppings__item {
+      background: #edf2f6;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      height: 2.5rem;
+      line-height: 2.5rem;
+      border-radius: 0.5rem;
+      display: flex;
+    }
+
+    .toppings__icon {
+      background: #718196;
+      display: inline-block;
+      justify-content: center;
+      border-radius: 0.5rem 0 0 0.5rem;
+      width: 2.5rem;
+      height: 100%;
+    }
+
+    .toppings__icon.bg-red {
+      background: #f56565;
+    }
+
+    .toppings__img {
+      height: 1.5rem;
+      width: 1.5rem;
+      margin: 0.5rem;
+    }
+
+    .toppings__text {
+      height: 100%;
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      line-height: 2.5rem;
+      margin-left: 0.75rem;
+    }
+
+    .order {
+      width: 100%;
+      flex: 1;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order__summary {
+      height: 100%;
+    }
+
+    .order__item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .order__total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 1.5rem;
+    }
+
+    .order__btn {
+      background: #f56565;
+      height: 3rem;
+      margin: 1.25rem 0;
+    }
+
+    .pizza {
+      --stripe: #f56565;
+      --bg: #f57777;
+      background: linear-gradient(135deg, var(--bg) 25%, transparent 25%) -50px 0,
+                  linear-gradient(225deg, var(--bg) 25%, transparent 25%) -50px 0,
+                  linear-gradient(315deg, var(--bg) 25%, transparent 25%),
+                  linear-gradient(45deg, var(--bg) 25%, transparent 25%);
+      background-color: var(--stripe);
+      background-size: 100px 100px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      align-items: center;
+      grid-column: 1/2;
+    }
+
+    .pizza__title {
+      position: relative;
+      font-size: 3rem;
+      text-align: center;
+      margin-top: 2rem;
+      color: white;
+      font-family: "Vast Shadow", cursive;
+      width: 100%;
+    }
+
+    .pizza__inner {
+      width: 35rem;
+      position: relative;
+      margin-top: 8rem;
+    }
+
+    .pizza__base-container {
+      height: 75%;
+      position: absolute;
+      right: 2.25rem;
+      top: 0;
+      width: 75%;
+    }
+
+    .pizza__base {
+      height: 100%;
+      width: 100%;
+    }
+
+    .home-link {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f56565;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0 0 0.5rem 0.5rem;
+      text-decoration: none;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .home-link:hover {
+      background: #d04040;
+    }
+
+    .pizza__topping {
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      height: 3rem;
+      position: absolute;
+      width: 3rem;
+    }
+
+    .pizza__topping--anchovy {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/anchovy.svg");
+    }
+    .pizza__topping--anchovy:nth-child(1) { left: 5.5rem; top: 5.5rem; }
+    .pizza__topping--anchovy:nth-child(2) { left: 5.5rem; top: 10.5rem; }
+    .pizza__topping--anchovy:nth-child(3) { left: 11.5rem; top: 4rem; }
+    .pizza__topping--anchovy:nth-child(4) { left: 11.5rem; top: 8rem; }
+    .pizza__topping--anchovy:nth-child(5) { left: 11.5rem; top: 12rem; }
+    .pizza__topping--anchovy:nth-child(6) { left: 17rem; top: 6rem; }
+    .pizza__topping--anchovy:nth-child(7) { left: 17rem; top: 11rem; }
+
+    .pizza__topping--bacon {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/base.svg");
+    }
+    .pizza__topping--bacon:nth-child(1) { left: 7.5rem; top: 3.5rem; }
+    .pizza__topping--bacon:nth-child(2) { left: 7.5rem; top: 8.5rem; }
+    .pizza__topping--bacon:nth-child(3) { left: 13.5rem; top: 2rem; }
+    .pizza__topping--bacon:nth-child(4) { left: 13.5rem; top: 6rem; }
+    .pizza__topping--bacon:nth-child(5) { left: 13.5rem; top: 10rem; }
+    .pizza__topping--bacon:nth-child(6) { left: 19rem; top: 4rem; }
+    .pizza__topping--bacon:nth-child(7) { left: 19rem; top: 9rem; }
+
+    .pizza__topping--basil {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/basil.svg");
+    }
+    .pizza__topping--basil:nth-child(1) { left: 3.5rem; top: 4.5rem; }
+    .pizza__topping--basil:nth-child(2) { left: 5.5rem; top: 9.5rem; }
+    .pizza__topping--basil:nth-child(3) { left: 9.5rem; top: 2rem; }
+    .pizza__topping--basil:nth-child(4) { left: 9.5rem; top: 6rem; }
+    .pizza__topping--basil:nth-child(5) { left: 9.5rem; top: 10rem; }
+    .pizza__topping--basil:nth-child(6) { left: 15rem; top: 4rem; }
+    .pizza__topping--basil:nth-child(7) { left: 15rem; top: 9rem; }
+
+    .pizza__topping--chili {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/chili.svg");
+    }
+    .pizza__topping--chili:nth-child(1) { left: 6.5rem; top: 4.5rem; }
+    .pizza__topping--chili:nth-child(2) { left: 6.5rem; top: 9.5rem; }
+    .pizza__topping--chili:nth-child(3) { left: 11.5rem; top: 3rem; }
+    .pizza__topping--chili:nth-child(4) { left: 11.5rem; top: 7rem; }
+    .pizza__topping--chili:nth-child(5) { left: 11.5rem; top: 11rem; }
+    .pizza__topping--chili:nth-child(6) { left: 17rem; top: 5rem; }
+    .pizza__topping--chili:nth-child(7) { left: 17rem; top: 10rem; }
+
+    .pizza__topping--mozzarella {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/mozzarella.svg");
+    }
+    .pizza__topping--mozzarella:nth-child(1) { left: 3.5rem; top: 4.5rem; }
+    .pizza__topping--mozzarella:nth-child(2) { left: 3.5rem; top: 8.5rem; }
+    .pizza__topping--mozzarella:nth-child(3) { left: 9.5rem; top: 2rem; }
+    .pizza__topping--mozzarella:nth-child(4) { left: 9.5rem; top: 6rem; }
+    .pizza__topping--mozzarella:nth-child(5) { left: 9.5rem; top: 10rem; }
+    .pizza__topping--mozzarella:nth-child(6) { left: 15rem; top: 3rem; }
+    .pizza__topping--mozzarella:nth-child(7) { left: 15rem; top: 8rem; }
+
+    .pizza__topping--mushroom {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/mushroom.svg");
+    }
+    .pizza__topping--mushroom:nth-child(1) { left: 7.5rem; top: 4.5rem; }
+    .pizza__topping--mushroom:nth-child(2) { left: 6.5rem; top: 10.5rem; }
+    .pizza__topping--mushroom:nth-child(3) { left: 11.5rem; top: 3rem; }
+    .pizza__topping--mushroom:nth-child(4) { left: 11.5rem; top: 7rem; }
+    .pizza__topping--mushroom:nth-child(5) { left: 11.5rem; top: 11rem; }
+    .pizza__topping--mushroom:nth-child(6) { left: 17rem; top: 3rem; }
+    .pizza__topping--mushroom:nth-child(7) { left: 17rem; top: 7rem; }
+
+    .pizza__topping--olive {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/olive.svg");
+    }
+    .pizza__topping--olive:nth-child(1) { left: 5.5rem; top: 6rem; }
+    .pizza__topping--olive:nth-child(2) { left: 7.5rem; top: 10rem; }
+    .pizza__topping--olive:nth-child(3) { left: 9.5rem; top: 4rem; }
+    .pizza__topping--olive:nth-child(4) { left: 11.5rem; top: 8rem; }
+    .pizza__topping--olive:nth-child(5) { left: 13.5rem; top: 11rem; }
+    .pizza__topping--olive:nth-child(6) { left: 19rem; top: 6rem; }
+    .pizza__topping--olive:nth-child(7) { left: 15rem; top: 6rem; }
+
+    .pizza__topping--onion {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/onion.svg");
+    }
+    .pizza__topping--onion:nth-child(1) { left: 2.5rem; top: 7rem; }
+    .pizza__topping--onion:nth-child(2) { left: 7.5rem; top: 8.5rem; }
+    .pizza__topping--onion:nth-child(3) { left: 8.5rem; top: 2rem; }
+    .pizza__topping--onion:nth-child(4) { left: 13.5rem; top: 4rem; }
+    .pizza__topping--onion:nth-child(5) { left: 11.5rem; top: 10rem; }
+    .pizza__topping--onion:nth-child(6) { left: 20rem; top: 6rem; }
+    .pizza__topping--onion:nth-child(7) { left: 17rem; top: 9rem; }
+
+    .pizza__topping--pepper {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/pepper.svg");
+    }
+    .pizza__topping--pepper:nth-child(1) { left: 5.5rem; top: 2.5rem; }
+    .pizza__topping--pepper:nth-child(2) { left: 5.5rem; top: 7.5rem; }
+    .pizza__topping--pepper:nth-child(3) { left: 13.5rem; top: 2rem; }
+    .pizza__topping--pepper:nth-child(4) { left: 11.5rem; top: 5rem; }
+    .pizza__topping--pepper:nth-child(5) { left: 9.5rem; top: 8rem; }
+    .pizza__topping--pepper:nth-child(6) { left: 20rem; top: 5rem; }
+    .pizza__topping--pepper:nth-child(7) { left: 18rem; top: 9rem; }
+
+    .pizza__topping--pepperoni {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/pepperoni.svg");
+    }
+    .pizza__topping--pepperoni:nth-child(1) { left: 5.5rem; top: 3.5rem; }
+    .pizza__topping--pepperoni:nth-child(2) { left: 5.5rem; top: 8.5rem; }
+    .pizza__topping--pepperoni:nth-child(3) { left: 11.5rem; top: 2rem; }
+    .pizza__topping--pepperoni:nth-child(4) { left: 11.5rem; top: 6rem; }
+    .pizza__topping--pepperoni:nth-child(5) { left: 11.5rem; top: 10rem; }
+    .pizza__topping--pepperoni:nth-child(6) { left: 17rem; top: 4rem; }
+    .pizza__topping--pepperoni:nth-child(7) { left: 17rem; top: 9rem; }
+
+    .pizza__topping--sweetcorn {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/sweetcorn.svg");
+    }
+    .pizza__topping--sweetcorn:nth-child(1) { left: 6.5rem; top: 6rem; }
+    .pizza__topping--sweetcorn:nth-child(2) { left: 5.5rem; top: 8.5rem; }
+    .pizza__topping--sweetcorn:nth-child(3) { left: 12.5rem; top: 2rem; }
+    .pizza__topping--sweetcorn:nth-child(4) { left: 13.5rem; top: 6rem; }
+    .pizza__topping--sweetcorn:nth-child(5) { left: 11.5rem; top: 10rem; }
+    .pizza__topping--sweetcorn:nth-child(6) { left: 17rem; top: 4rem; }
+    .pizza__topping--sweetcorn:nth-child(7) { left: 17rem; top: 9rem; }
+
+    .pizza__topping--tomato {
+      background-image: url("https://brokenspacebar-images.s3.us-west-1.amazonaws.com/tomato.svg");
+    }
+    .pizza__topping--tomato:nth-child(1) { left: 3.5rem; top: 5.5rem; }
+    .pizza__topping--tomato:nth-child(2) { left: 3.5rem; top: 9.5rem; }
+    .pizza__topping--tomato:nth-child(3) { left: 9.5rem; top: 3rem; }
+    .pizza__topping--tomato:nth-child(4) { left: 9.5rem; top: 8rem; }
+    .pizza__topping--tomato:nth-child(5) { left: 13.5rem; top: 11.5rem; }
+    .pizza__topping--tomato:nth-child(6) { left: 19rem; top: 5rem; }
+    .pizza__topping--tomato:nth-child(7) { left: 20rem; top: 9rem; }
+  </style>
+</head>
+<body>
+  <a href="/" class="home-link">&larr; Home</a>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel" data-presets="react">
+    const baseUrl = "https://rs-project-images.s3.us-west-1.amazonaws.com/";
+
+    const Anchovy = `${baseUrl}anchovy.svg`;
+    const Base = `${baseUrl}base.svg`;
+    const Board = `${baseUrl}board.svg`;
+    const Bacon = `${baseUrl}bacon.svg`;
+    const Basil = `${baseUrl}basil.svg`;
+    const Chili = `${baseUrl}chili.svg`;
+    const Mozzarella = `${baseUrl}mozzarella.svg`;
+    const Mushroom = `${baseUrl}mushroom.svg`;
+    const Olive = `${baseUrl}olive.svg`;
+    const Onion = `${baseUrl}onion.svg`;
+    const Pepper = `${baseUrl}pepper.svg`;
+    const Pepperoni = `${baseUrl}pepperoni.svg`;
+    const Sweetcorn = `${baseUrl}sweetcorn.svg`;
+    const Tomato = `${baseUrl}tomato.svg`;
+
+    const capitalize = (str) => str[0].toUpperCase() + str.slice(1);
+
+    const classList = (classes) =>
+      Object.entries(classes)
+        .filter((entry) => entry[1])
+        .map((entry) => entry[0])
+        .join(" ");
+
+    const formatPrice = (amount, currencyId) => {
+      const options = {
+        style: "currency",
+        currency: currencyId || "INR",
+        minimumFractionDigits: 0
+      };
+      return new Intl.NumberFormat("en-IN", options).format(amount);
+    };
+
+    const calcTotal = (order) =>
+      order.toppings.reduce((sum, t) => sum + t.price, 0) + sizePrices[order.size].price;
+
+    const PhoneIcon = (props) => (
+      <svg {...props} focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M17.46 5c-.06.89-.21 1.76-.45 2.59l1.2 1.2c.41-1.2.67-2.47.76-3.79h-1.51zM7.6 17.02c-.85.24-1.72.39-2.6.45v1.49c1.32-.09 2.59-.35 3.8-.75l-1.2-1.19zM16.5 3H20c.55 0 1 .45 1 1 0 9.39-7.61 17-17 17-.55 0-1-.45-1-1v-3.49c0-.55.45-1 1-1 1.24 0 2.45-.2 3.57-.57.1-.04.21-.05.31-.05.26 0 .51.1.71.29l2.2 2.2c2.83-1.45 5.15-3.76 6.59-6.59l-2.2-2.2c-.28-.28-.36-.67-.25-1.02.37-1.12.57-2.32.57-3.57 0-.55.45-1 1-1z" />
+      </svg>
+    );
+
+    const MarkerIcon = (props) => (
+      <svg {...props} focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.92 16.21 7 11.85 7 9z" />
+        <circle fill="currentColor" cx="12" cy="9" r="2.5" />
+      </svg>
+    );
+
+    const EnvelopeIcon = (props) => (
+      <svg {...props} focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z" />
+      </svg>
+    );
+
+    const MapIcon = (props) => (
+      <svg {...props} focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM10 5.47l4 1.4v11.66l-4-1.4V5.47zm-5 .99l3-1.01v11.7l-3 1.16V6.46zm14 11.08l-3 1.01V6.86l3-1.16v11.84z" />
+      </svg>
+    );
+
+    const PersonIcon = (props) => (
+      <svg {...props} focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+      </svg>
+    );
+
+    const Icon = (props) => {
+      switch (props.name) {
+        case "envelope": return <EnvelopeIcon {...props} />;
+        case "map": return <MapIcon {...props} />;
+        case "marker": return <MarkerIcon {...props} />;
+        case "person": return <PersonIcon {...props} />;
+        case "phone": return <PhoneIcon {...props} />;
+        default: throw Error("Icon not found");
+      }
+    };
+
+    const sizePrices = {
+      small: { price: 249, inches: 8 },
+      medium: { price: 399, inches: 12 },
+      large: { price: 549, inches: 16 }
+    };
+
+    const toppings = [
+      { name: "anchovy", price: 60, icon: Anchovy },
+      { name: "bacon", price: 30, icon: Bacon },
+      { name: "basil", price: 20, icon: Basil },
+      { name: "chili", price: 50, icon: Chili },
+      { name: "mozzarella", price: 40, icon: Mozzarella },
+      { name: "mushroom", price: 20, icon: Mushroom },
+      { name: "olive", price: 25, icon: Olive },
+      { name: "onion", price: 20, icon: Onion },
+      { name: "pepper", price: 20, icon: Pepper },
+      { name: "pepperoni", price: 30, icon: Pepperoni },
+      { name: "sweetcorn", price: 30, icon: Sweetcorn },
+      { name: "tomato", price: 35, icon: Tomato }
+    ];
+
+    const validEmailRegex = /^(([^<>()\[\]\.,;:\s@\"]+(\.[^<>()\[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;
+    const validPhoneRegex = /^[0-9]{5}\s[0-9]{5}$/;
+
+    const formInitial = {
+      name: "",
+      email: "",
+      confirm: "",
+      address: "",
+      state: "",
+      phone: "",
+      errors: {
+        name: true,
+        email: true,
+        confirm: true,
+        address: true,
+        state: true,
+        phone: true
+      }
+    };
+
+    const fields = [
+      { label: "Name", name: "name", icon: "person", placeholder: "Rahul Sharma" },
+      { label: "Email", name: "email", icon: "envelope", placeholder: "rahul@email.com" },
+      { label: "Confirm Email", name: "confirm", icon: "envelope", placeholder: "rahul@email.com" },
+      { label: "Address", name: "address", icon: "marker", placeholder: "42, MG Road, Mumbai" },
+      { label: "State", name: "state", icon: "map", placeholder: "MH", modifier: (text) => text.toUpperCase() },
+      {
+        label: "Phone", name: "phone", icon: "phone", placeholder: "98765 43210",
+        modifier: (text) => text.length === 5 ? `${text} ` : text
+      }
+    ];
+
+    const Context = React.createContext({
+      order: { toppings: [], size: "" },
+      formIsValid: false,
+      setOrder: () => {},
+      setFormIsValid: () => {}
+    });
+
+    const Divider = ({ text }) => <div className="divider">{text}</div>;
+
+    const BuyerDetails = () => {
+      const [state, setState] = React.useState({ ...formInitial, errors: { ...formInitial.errors } });
+      const { setFormIsValid } = React.useContext(Context);
+
+      const validateForm = (errors) => {
+        const isValid = Object.values(errors).every((val) => !val);
+        setFormIsValid(isValid);
+      };
+
+      const validate = (name) => () => {
+        const errors = { ...state.errors };
+        const value = state[name];
+
+        switch (name) {
+          case 'name': errors.name = value.length < 2 ? 'Name too short' : false; break;
+          case 'email': errors.email = !validEmailRegex.test(value) ? 'Invalid email' : false; break;
+          case 'confirm': errors.confirm = state.email !== value ? 'Email does not match' : false; break;
+          case 'address': errors.address = value.trim().split(' ').length < 3 ? 'Address too short' : false; break;
+          case 'state': errors.state = value.length !== 2 ? 'Invalid state' : false; break;
+          case 'phone': errors.phone = !validPhoneRegex.test(value) ? 'Invalid phone' : false; break;
+        }
+
+        validateForm(errors);
+        setState((prev) => ({ ...prev, errors }));
+      };
+
+      const handleChange = (e, modifier) => {
+        e.preventDefault();
+        const { name, value } = e.target;
+
+        setState((prev) => ({
+          ...prev,
+          [name]: modifier ? modifier(value) : value
+        }));
+      };
+
+      return (
+        <div className="buyer">
+          {fields.map((f, i) => (
+            <div className="buyer__field neu-flat-light" key={i}>
+              {state.errors[f.name] && <span className="buyer__error">{state.errors[f.name]}</span>}
+              <label className="buyer__label">
+                {f.label}
+                <span className="buyer__icon-wrap">
+                  <Icon className="buyer__icon" name={f.icon} />
+                </span>
+              </label>
+              <input
+                className="buyer__input neu-pressed-light"
+                type="text"
+                name={f.name}
+                placeholder={f.placeholder}
+                onChange={(e) => handleChange(e, f.modifier)}
+                value={state[f.name]}
+                onBlur={validate(f.name)}
+                formNoValidate
+              />
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+    const ChooseSize = () => {
+      const { order, setOrder } = React.useContext(Context);
+
+      const handleSetOrder = (size) => () => {
+        setOrder((prev) => ({ ...prev, size }));
+      };
+
+      return (
+        <div className="choose-size">
+          <p className="choose-size__title">Size</p>
+          <div className="choose-size__dishes">
+            {Object.entries(sizePrices).map(([size, details], i) => (
+              <div
+                key={i}
+                onClick={handleSetOrder(size)}
+                className={classList({
+                  "choose-size__size-dish": true,
+                  [`choose-size__size-dish--${size}`]: true,
+                  active: order.size === size
+                })}
+              >
+                {details.inches}"
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    const ChooseToppings = () => {
+      const { setOrder, order } = React.useContext(Context);
+
+      const toggleSelect = (topping) => () => {
+        setOrder((prev) => {
+          const exists = prev.toppings.find(t => t.name === topping.name);
+          const t = exists
+            ? prev.toppings.filter((t) => t.name !== topping.name)
+            : [...prev.toppings, topping];
+          return { ...prev, toppings: t };
+        });
+      };
+
+      return (
+        <div className="toppings">
+          <p className="toppings__title">Toppings</p>
+          <div className="toppings__list">
+            {toppings.map((t) => (
+              <div
+                key={t.name}
+                onClick={toggleSelect(t)}
+                className={classList({
+                  "neu-flat-light": !order.toppings.find(to => to.name === t.name),
+                  "neu-pressed-light": order.toppings.find(to => to.name === t.name),
+                  toppings__item: true
+                })}
+              >
+                <span className={classList({
+                  "bg-gray": !order.toppings.find(to => to.name === t.name),
+                  "bg-red": order.toppings.find(to => to.name === t.name),
+                  toppings__icon: true
+                })}>
+                  <img className="toppings__img" src={t.icon} alt={t.name} />
+                </span>
+                <span className="toppings__text">{capitalize(t.name)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    const PlaceOrder = () => {
+      const { order, formIsValid } = React.useContext(Context);
+
+      return (
+        <div className="order">
+          <div className="order__summary">
+            <ul className="order__list">
+              <li className="order__item">
+                <span>{capitalize(order.size)} Size</span>
+                <span>{formatPrice(sizePrices[order.size].price)}</span>
+              </li>
+              {order.toppings.map((t) => (
+                <li key={t.name} className="order__item">
+                  <span>{capitalize(t.name)}</span>
+                  <span>{formatPrice(t.price)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="order__total">
+              <span>Total:</span>
+              <span>{formatPrice(calcTotal(order))}</span>
+            </div>
+          </div>
+          <button
+            onClick={() => alert(
+              formIsValid
+                ? "Your order is being processed. Thank you!"
+                : "Some fields are incomplete."
+            )}
+            className="order__btn neu-flat-red"
+          >
+            Place Order
+          </button>
+        </div>
+      );
+    };
+
+    const PizzaForm = () => (
+      <div className="form-container">
+        <div className="form-inner">
+          <BuyerDetails />
+          <Divider text="Choose Pizza" />
+          <ChooseSize />
+          <ChooseToppings />
+          <Divider text="Place Order" />
+          <PlaceOrder />
+        </div>
+      </div>
+    );
+
+    const PizzaViewer = () => {
+      const { order } = React.useContext(Context);
+
+      return (
+        <div className="pizza">
+          <h1 className="pizza__title">Build Your Pizza</h1>
+          <div className="pizza__inner">
+            <div className="pizza__base-container">
+              <div className="pizza__toppings">
+                {order.toppings.map((topping) => (
+                  <div key={topping.name}>
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                    <div className={`pizza__topping pizza__topping--${topping.name}`} />
+                  </div>
+                ))}
+              </div>
+              <img className="pizza__base" src={Base} alt="base" />
+            </div>
+            <img className="pizza__board" src={Board} alt="board" />
+          </div>
+        </div>
+      );
+    };
+
+    const App = () => {
+      const [order, setOrder] = React.useState({
+        toppings: [{ name: "pepperoni", price: 30, icon: Pepperoni }],
+        size: "medium"
+      });
+      const [formIsValid, setFormIsValid] = React.useState(false);
+
+      return (
+        <Context.Provider value={{ order, formIsValid, setFormIsValid, setOrder }}>
+          <div className="app">
+            <PizzaViewer />
+            <PizzaForm />
+          </div>
+        </Context.Provider>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>

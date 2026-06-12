@@ -39,51 +39,23 @@ heroTl
   .from('#heroCta', { y: 40, scale: 0.8, opacity: 0, duration: 1 }, '-=0.6')
   .from('.scroll-indicator', { y: 20, opacity: 0, duration: 0.8 }, '-=0.4');
 
-// (Parallax image layers replaced by hero-tunnel canvas animation)
-
 // ================================
-// FEATURED DISHES
+// FLOATING FOOD IMAGES OVER TUNNEL
 // ================================
-const dishes = [
-  { name: 'Masala Dosa', price: '₹250', img: 'https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&q=80' },
-  { name: 'Paneer Tikka', price: '₹320', img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80' },
-  { name: 'Garlic Naan', price: '₹80', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80' },
-  { name: 'Gulab Jamun', price: '₹120', img: 'https://images.unsplash.com/photo-1621266872008-88a3a3eac8cc?w=400&q=80' },
-  { name: 'Chole Bhature', price: '₹200', img: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&q=80' },
-  { name: 'Pav Bhaji', price: '₹180', img: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80' },
-  { name: 'Dal Makhani', price: '₹280', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80' },
-  { name: 'Samosas', price: '₹120', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80' },
-  { name: 'Mango Lassi', price: '₹150', img: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80' },
+const foodImages = [
+  { id: '#foodImg1', x: -350, y: -200, rot: -20 },
+  { id: '#foodImg4', x: 350, y: 80, rot: 25 },
 ];
 
-const dishesGrid = document.getElementById('dishesGrid');
-dishes.forEach((dish, i) => {
-  const card = document.createElement('div');
-  card.className = 'dish-card';
-  card.innerHTML = `
-    <img src="${dish.img}" alt="${dish.name}" loading="lazy" />
-    <div class="dish-info">
-      <h3>${dish.name}</h3>
-      <span>${dish.price}</span>
-    </div>
-  `;
-  dishesGrid.appendChild(card);
-});
-
-// Dish cards — POP + ZOOM on scroll
-const dishCards = gsap.utils.toArray('.dish-card');
-dishCards.forEach((card, i) => {
-  gsap.from(card, {
-    scale: 0.5,
-    opacity: 0,
-    y: 60,
-    duration: 1,
-    ease: 'back.out(1.7)',
-    scrollTrigger: {
-      trigger: card,
-      start: 'top 85%',
-      toggleActions: 'play none none reverse',
-    },
+foodImages.forEach(({ id, x, y, rot }) => {
+  gsap.from(id, {
+    x, y, rotation: rot, opacity: 0,
+    duration: 1.4, ease: 'power3.out',
+  });
+  gsap.to(id, {
+    y: '+=20', duration: 4,
+    repeat: -1, yoyo: true, ease: 'sine.inOut',
+    delay: 1.5,
   });
 });
 
