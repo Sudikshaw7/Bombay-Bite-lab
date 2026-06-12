@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malgudi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@900&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
+
 <body>
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
-           <!-- <a href="#flip-menu" class="nav-link">Menu</a> -->
+      <a href="#flip-menu" class="nav-link">Menu</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#" class="nav-logo"><img src="/malgudi-profile.png" alt="Malgudi" /></a>
       <a href="#contact" class="nav-link">Contact</a>
-      <a href="https://jf-vegan-cafe.square.site/" target="_blank" class="nav-link nav-order">Order Now</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -35,19 +38,39 @@
   </nav>
 
   <section class="hero" id="hero">
-    <canvas id="heroCanvas"></canvas>
-    <div class="plx-layer hero-overlay"></div>
-    <div class="plx-layer" id="layerHeading">
-      <div class="hero-content">
-        <h1 class="hero-title" id="heroTitle">Taste something different</h1>
-        <div class="hero-cta" id="heroCta">
-          <a href="#menu" class="circle-btn">
-            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-              <circle cx="40" cy="40" r="39" stroke="currentColor" stroke-width="1"/>
-              <path d="M40 20v20M30 30l10 10 10-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>see menu</span>
-          </a>
+    <div class="parallax-scene" id="parallaxScene">
+      <div class="plx-layer" id="layer1">
+        <img src="/gsap-images/1-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer2">
+        <img src="/gsap-images/2-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer3">
+        <img src="/gsap-images/3-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer4">
+        <img src="/gsap-images/4-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer5">
+        <img src="/gsap-images/5-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer" id="layer6">
+        <img src="/gsap-images/6-img.png" alt="" class="plx-img" />
+      </div>
+      <div class="plx-layer hero-overlay"></div>
+      <div class="plx-layer" id="layerHeading">
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">Taste something different</h1>
+          <div class="hero-cta" id="heroCta">
+            <a href="#menu" class="circle-btn">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="39" stroke="currentColor" stroke-width="1" />
+                <path d="M40 20v20M30 30l10 10 10-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <span>see menu</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -77,11 +100,15 @@
   <section class="eat-sip">
     <a href="#menu" class="eat-card reveal-up">
       <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Eat" loading="lazy" />
-      <div class="card-overlay"><h2>eat</h2><span>see menu</span></div>
+      <div class="card-overlay">
+        <h2>eat</h2><span>see menu</span>
+      </div>
     </a>
     <a href="#menu" class="sip-card reveal-up" data-delay="0.15">
       <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80" alt="Sip" loading="lazy" />
-      <div class="card-overlay"><h2>sip</h2><span>see menu</span></div>
+      <div class="card-overlay">
+        <h2>sip</h2><span>see menu</span>
+      </div>
     </a>
   </section>
 
@@ -101,10 +128,11 @@
               <a href="#" class="rm-button-open" id="rmButtonOpen">View the Menu</a>
               <div class="rm-info">
                 <p>
-                <strong>Malgudi Restaurant</strong><br>
-                12 Malgudi<br>
-                Maharashtra, IN 461001<br>
-                <strong>Phone</strong> +91 98765 43210</p>
+                  <strong>Malgudi Restaurant</strong><br>
+                  12 Malgudi<br>
+                  Maharashtra, IN 461001<br>
+                  <strong>Phone</strong> +91 98765 43210
+                </p>
               </div>
             </div>
           </div>
@@ -113,25 +141,37 @@
             <div class="rm-content">
               <h4>Appetizers</h4>
               <dl>
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80">Samosas</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80">Samosas</a>
+                </dt>
                 <dd>Golden fried pastry filled with spiced potatoes and peas</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=200&q=80">Chole Bhature</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=200&q=80">Chole
+                    Bhature</a></dt>
                 <dd>Spiced chickpea curry with fluffy fried bread</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80">Paneer Tikka</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=200&q=80">Paneer
+                    Tikka</a></dt>
                 <dd>Char-grilled cottage cheese with bell peppers and spices</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Pav Bhaji</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Pav Bhaji</a>
+                </dt>
                 <dd>Buttered bun with spiced mashed vegetable curry</dd>
               </dl>
 
               <h4>Salads &amp; Sides</h4>
               <dl>
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=80">Kachumber Salad</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=80">Kachumber
+                    Salad</a></dt>
                 <dd>Fresh cucumber, tomato and onion salad with lemon</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80">Garlic Naan</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80">Garlic Naan</a>
+                </dt>
                 <dd>Soft oven-baked bread brushed with garlic butter</dd>
               </dl>
             </div>
@@ -144,12 +184,35 @@
             <div class="rm-content">
               <h4>Main Courses</h4>
               <dl>
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1630383249896-424e482df921?w=200&q=80">Masala Dosa</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1603894584373-5ac82b2ae7f9?w=200&q=80">Butter
+                    Chicken</a></dt>
+                <dd>Tender chicken in rich tomato-cream gravy with butter</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=200&q=80">Hyderabadi
+                    Biryani</a></dt>
+                <dd>Fragrant basmati rice layered with spiced chicken and saffron</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1630383249896-424e482df921?w=200&q=80">Masala Dosa</a>
+                </dt>
                 <dd>Crispy rice crepe filled with spiced potato filling</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80">Dal Makhani</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=200&q=80">Rogan Josh</a>
+                </dt>
+                <dd>Aromatic Kashmiri lamb curry with rich spices</dd>
+
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=200&q=80">Dal Makhani</a>
+                </dt>
                 <dd>Slow-cooked black lentils in creamy tomato gravy</dd>
 
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80">Mutton Rogan
+                    Naan</a></dt>
+                <dd>Spiced mutton curry served with baked naan bread</dd>
               </dl>
             </div>
             <div class="rm-overlay"></div>
@@ -163,20 +226,27 @@
             <div class="rm-content">
               <h4>Desserts</h4>
               <dl>
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1621266872008-88a3a3eac8cc?w=200&q=80">Gulab Jamun</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1621266872008-88a3a3eac8cc?w=200&q=80">Gulab Jamun</a>
+                </dt>
                 <dd>Deep-fried milk dumplings soaked in rose syrup</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&q=80">Mango Kulfi</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&q=80">Mango Kulfi</a>
+                </dt>
                 <dd>Rich Indian mango ice cream with cardamom</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1589119908995-c6837fa1484f?w=200&q=80">Jalebi</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1589119908995-c6837fa1484f?w=200&q=80">Jalebi</a></dt>
                 <dd>Crispy deep-fried spirals soaked in saffron syrup</dd>
 
-                <dt><a href="#" class="rm-viewdetails" data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Kheer</a></dt>
+                <dt><a href="#" class="rm-viewdetails"
+                    data-thumb="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80">Kheer</a></dt>
                 <dd>Traditional rice pudding with nuts and cardamom</dd>
               </dl>
               <div class="rm-order">
-                <p><strong>Would you like us to cater your event?</strong> Call us &amp; we'll help you organize: <strong>+91 98765 43210</strong></p>
+                <p><strong>Would you like us to cater your event?</strong> Call us &amp; we'll help you organize:
+                  <strong>+91 98765 43210</strong></p>
               </div>
             </div>
           </div>
@@ -255,7 +325,8 @@
         </div>
         <div class="form-group full">
           <label for="resNotes">Special requests</label>
-          <textarea id="resNotes" name="notes" rows="3" placeholder="allergies, celebrations, seating preferences…"></textarea>
+          <textarea id="resNotes" name="notes" rows="3"
+            placeholder="allergies, celebrations, seating preferences…"></textarea>
         </div>
         <button type="submit" class="btn-submit">confirm reservation</button>
         <p class="form-feedback" id="formFeedback"></p>
@@ -278,7 +349,8 @@
   <!-- Instagram Section -->
   <section class="insta-section">
     <div class="insta-carousel" id="instaCarousel"></div>
-    <span class="insta-link">Load more</span>
+    <a href="https://www.instagram.com/jfvegancafe" target="_blank" rel="noopener noreferrer" class="insta-link">Load
+      more</a>
   </section>
 
   <!-- Footer -->
@@ -310,13 +382,13 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 Malgudi. All rights reserved.</p>
-        <p>&copy; Designed and Developed by Sudiksha W.</p>
+      <p>&copy; Designed and Developed by Sudiksha W.</p>
     </div>
   </footer>
 
   <script type="module" src="/src/main.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="/src/menu.js"></script>
-  <script src="/src/hero-tunnel.js"></script>
 </body>
+
 </html>
